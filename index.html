@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>
+<title>Адвокатская Палата Небогорской области</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap">
+<style>
+/* Layout: шапка с гербом и пометкой проекта; президент; новости рядом с судебным календарём; состав, реестр адвокатов, документы, ссылки; редактор виден только тем, кто может править. */
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --ink:#14213d; --muted:#586277; --line:#d5dbe6;
+  --accent:#7a1f2b; --accent-ink:#ffffff; --brass:#a8802f; --band:#14213d; --band-ink:#eef1f7;
+  --ok:#1f6b3a; --okbg:#e3f2e8; --warn:#8a5a00; --warnbg:#fbefd2; --bad:#8f1d1d; --badbg:#f8dede; --neutral-bg:#e8ebf2;
+  --serif:'PT Serif',Georgia,'Times New Roman',serif; --sans:'PT Sans','Segoe UI',Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1624; --surface:#172034; --ink:#e8ecf4; --muted:#9aa5bb; --line:#2a364f;
+  --accent:#e08a99; --accent-ink:#14101a; --brass:#d0a955; --band:#0a101c; --band-ink:#e8ecf4;
+  --ok:#7fd49a; --okbg:#173525; --warn:#f0c46a; --warnbg:#3a2d0f; --bad:#f09a9a; --badbg:#3d1a1a; --neutral-bg:#222d44; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1624; --surface:#172034; --ink:#e8ecf4; --muted:#9aa5bb; --line:#2a364f;
+  --accent:#e08a99; --accent-ink:#14101a; --brass:#d0a955; --band:#0a101c; --band-ink:#e8ecf4;
+  --ok:#7fd49a; --okbg:#173525; --warn:#f0c46a; --warnbg:#3a2d0f; --bad:#f09a9a; --badbg:#3d1a1a; --neutral-bg:#222d44; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--serif);text-wrap:balance;margin:0;line-height:1.25}
+.top{background:var(--band);color:var(--band-ink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.top .wrap{display:flex;align-items:center;gap:16px;padding-block:18px;flex-wrap:wrap}
+.crest{flex:none;width:56px;height:56px}
+.brand{flex:1;min-width:220px}
+.brand small{display:block;letter-spacing:.12em;text-transform:uppercase;font-size:12px;color:var(--brass)}
+.brand h1{font-size:clamp(20px,3.4vw,28px);font-weight:700}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer}
+.btn{background:transparent;color:inherit;border:1px solid currentColor;border-radius:3px;padding:6px 12px}
+.btn:hover{background:rgba(255,255,255,.12)}
+.btn.on{background:var(--brass);border-color:var(--brass);color:#1b1405}
+nav{background:var(--surface);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px 22px;flex-wrap:wrap;padding-block:10px}
+nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:2px 0;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--accent)}
+.pres{padding-block:36px 28px}
+.pres .wrap{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:start}
+.portrait{aspect-ratio:4/5;width:100%;background:var(--band);border:1px solid var(--line);display:grid;place-items:center;color:var(--brass)}
+.pres h2{font-size:clamp(24px,4vw,34px)}
+.role{color:var(--accent);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:13px;margin-bottom:6px}
+.pres blockquote{margin:16px 0 0;padding:0 0 0 18px;border-left:3px solid var(--brass);font-family:var(--serif);font-size:18px;max-width:62ch}
+.sign{margin-top:12px;color:var(--muted);font-size:14px}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:14px}
+.stats div{min-width:110px}
+.stats b{display:block;font:700 26px var(--serif);font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;color:var(--muted)}
+main section{padding-block:28px;border-top:1px solid var(--line)}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.sh h2{font-size:24px}
+.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px}
+.item{padding:14px 0;border-bottom:1px solid var(--line);position:relative}
+.item:first-child{padding-top:0}
+.item time,.meta{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tag{display:inline-block;margin-left:8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.item h3{font-size:19px;margin:3px 0 4px}
+.item p{margin:0;max-width:64ch}
+.empty{color:var(--muted);padding:12px 0}
+.panel{background:var(--surface);border:1px solid var(--line);padding:18px 20px;align-self:start}
+.panel h3{font-size:18px;margin-bottom:10px}
+.case{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line);position:relative}
+.case:first-of-type{padding-top:0}
+.case .when{font-variant-numeric:tabular-nums;font-weight:700;font-size:14px;white-space:nowrap}
+.case .when small{display:block;color:var(--muted);font-weight:400}
+.case b{display:block}
+.case .where{font-size:13px;color:var(--muted)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--neutral-bg);color:var(--ink);white-space:nowrap}
+.pill.ok{background:var(--okbg);color:var(--ok)}
+.pill.warn{background:var(--warnbg);color:var(--warn)}
+.pill.bad{background:var(--badbg);color:var(--bad)}
+.panel dl{margin:0;display:grid;gap:12px}
+.panel dt{font-weight:700;font-size:14px}
+.panel dd{margin:0;color:var(--muted);font-size:15px}
+.panel dl>div{position:relative}
+.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.person{background:var(--surface);border:1px solid var(--line);padding:14px 16px;position:relative}
+.person b{display:block;font-family:var(--serif);font-size:17px}
+.person span{display:block;font-size:14px;color:var(--accent);font-weight:700;margin:2px 0}
+.person small{display:block;color:var(--muted)}
+.person .nick{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.person.head{border-top:3px solid var(--brass)}
+.tablebox{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);font-size:15px;vertical-align:middle}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.num,td.nick{font-variant-numeric:tabular-nums}
+td.nick{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.filter{margin-bottom:10px;max-width:340px}
+.linkgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0 28px}
+.linkgrid li{border-bottom:1px solid var(--line);padding:10px 0;position:relative}
+.linkgrid a,.linkgrid .ttl{font-weight:700}
+.linkgrid p{margin:2px 0 0;color:var(--muted);font-size:14px}
+footer{background:var(--band);color:var(--band-ink);margin-top:20px}
+footer .wrap{padding-block:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px 32px;font-size:14px}
+footer b{display:block;color:var(--brass);letter-spacing:.08em;text-transform:uppercase;font-size:12px;margin-bottom:4px}
+footer .fine{grid-column:1/-1;color:#9aa5bb;font-size:13px;border-top:1px solid rgba(255,255,255,.15);padding-top:12px}
+.edit-only,.ctl{display:none}
+body.editing .edit-only{display:block}
+body.editing .ctl{display:flex}
+.ctl{gap:4px;position:absolute;top:6px;right:0}
+.item .ctl{top:12px}
+.item:first-child .ctl{top:0}
+.mini{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:3px;padding:2px 8px;font-size:13px}
+.mini.del{color:var(--accent)}
+form.add{display:grid;gap:8px;background:var(--surface);border:1px dashed var(--brass);padding:14px;margin-top:14px}
+form.add .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+form.add label{font-size:13px;color:var(--muted);display:grid;gap:3px}
+form.add label.chk{display:flex;gap:8px;align-items:center}
+form.add label.chk input{width:auto}
+form.add .fa{display:flex;gap:8px;flex-wrap:wrap}
+form.add .go{background:var(--accent);color:var(--accent-ink);border:0;border-radius:3px;padding:8px 16px;font-weight:700}
+form.add .cancel{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:3px;padding:8px 14px}
+input,textarea,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:7px 9px;width:100%;min-width:0}
+.hint{color:var(--muted);font-size:13px;margin:8px 0 0}
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--band);color:var(--band-ink);padding:10px 16px;border-radius:4px;font-size:14px;max-width:calc(100% - 32px);z-index:20}
+.toast[hidden]{display:none}
+.note{background:var(--warnbg);color:var(--warn);padding:8px 12px;font-size:14px;margin-block:12px 0}
+@media (max-width:760px){
+  .pres .wrap{grid-template-columns:110px 1fr;gap:16px}
+  .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:460px){.pres .wrap{grid-template-columns:1fr}.portrait{max-width:140px}.case{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <svg class="crest" viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M32 3 56 11v19c0 15-10 26-24 31C18 56 8 45 8 30V11z" fill="none" stroke="#d0a955" stroke-width="2.5"/>
+      <path d="M32 14v34M20 48h24M32 18h-14M32 18h14" stroke="#d0a955" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M18 18l-6 12h12zM46 18l-6 12h12z" fill="#d0a955"/>
+      <path d="M12 30q6 6 12 0M40 30q6 6 12 0" stroke="#d0a955" stroke-width="2" fill="none"/>
+    </svg>
+    <div class="brand">
+      <small>Армия Роблокс РП · Небогорская область</small>
+      <h1>Адвокатская Палата Небогорской области</h1>
+    </div>
+    <div class="tools">
+      <button class="btn" id="themeBtn" type="button">Тема</button>
+      <button class="btn" id="editBtn" type="button" aria-pressed="false" hidden>Редактор</button>
+    </div>
+  </div>
+</header>
+<nav><div class="wrap">
+  <a href="#news">Новости</a><a href="#cases">Судебный календарь</a><a href="#composition">Состав</a><a href="#registry">Реестр адвокатов</a><a href="#docs">Документы</a><a href="#links">Ссылки</a><a href="#contacts">Контакты</a>
+</div></nav>
+
+<div class="pres"><div class="wrap">
+  <div class="portrait" aria-hidden="true">
+    <svg viewBox="0 0 80 100" width="64"><circle cx="40" cy="34" r="16" fill="currentColor" opacity=".85"/><path d="M8 100c0-24 14-36 32-36s32 12 32 36z" fill="currentColor" opacity=".85"/></svg>
+  </div>
+  <div>
+    <div class="role">Президент Адвокатской Палаты</div>
+    <h2>Громов Дмитрий Сергеевич</h2>
+    <blockquote id="presQuote"></blockquote>
+    <div class="sign">Президент Адвокатской Палаты Небогорской области, Д. С. Громов</div>
+    <div class="stats" id="stats"></div>
+  </div>
+</div></div>
+
+<main class="wrap">
+  <section id="news">
+    <div class="sh"><h2>Новости Палаты</h2></div>
+    <div class="cols">
+      <div>
+        <div id="newsList"><div class="empty">Загрузка…</div></div>
+        <div class="edit-only" data-form="news"></div>
+      </div>
+      <aside class="panel" id="useful">
+        <h3>Полезная информация</h3>
+        <dl id="infoList"><div class="empty">Загрузка…</div></dl>
+        <div class="edit-only" data-form="info"></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="cases">
+    <div class="sh"><h2>Судебный календарь</h2><span class="meta">время по Киеву</span></div>
+    <div id="casesList"><div class="empty">Загрузка…</div></div>
+    <div class="edit-only" data-form="cases"></div>
+  </section>
+
+  <section id="composition">
+    <div class="sh"><h2>Состав Совета Палаты</h2></div>
+    <div class="roster" id="roster"></div>
+    <div class="edit-only" data-form="members"></div>
+  </section>
+
+  <section id="registry">
+    <div class="sh"><h2>Реестр адвокатов</h2></div>
+    <input class="filter" id="lawFilter" type="search" placeholder="Поиск по ФИО, нику или номеру" aria-label="Поиск по реестру">
+    <div class="tablebox"><table>
+      <thead><tr><th>№</th><th>ФИО</th><th>Roblox-ник</th><th>Статус</th><th>С даты</th><th></th></tr></thead>
+      <tbody id="lawyersBody"></tbody>
+    </table></div>
+    <div class="edit-only" data-form="lawyers"></div>
+  </section>
+
+  <section id="docs">
+    <div class="sh"><h2>Документы</h2></div>
+    <ul class="linkgrid" id="docsList"></ul>
+    <div class="edit-only" data-form="docs"></div>
+  </section>
+
+  <section id="links">
+    <div class="sh"><h2>Ссылки</h2></div>
+    <ul class="linkgrid" id="linkList"></ul>
+    <div class="edit-only" data-form="links"></div>
+  </section>
+
+  <section class="edit-only" id="settings">
+    <div class="sh"><h2>Цитата, цифры и контакты</h2></div>
+    <div data-form="config"></div>
+    <p class="hint">Правки видят все, кто открыл сайт. Сохраняются сразу после нажатия на кнопку.</p>
+  </section>
+</main>
+
+<footer id="contacts"><div class="wrap">
+  <div><b>Где найти</b><span id="fPlace"></span></div>
+  <div><b>Часы приёма</b><span id="fHours"></span></div>
+  <div><b>Discord</b><span id="fDiscord"></span></div>
+  <div><b>Roblox</b><span id="fGroup"></span></div>
+  <div class="fine">Сайт ролевого проекта «Армия Роблокс РП». Все лица, должности и события вымышлены и существуют только внутри игры.<span id="src"></span></div>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script id="data" type="application/json">
+{
+ "config": {
+  "quote": "Адвокатура держится на доверии: клиента к защитнику и общества к профессии. Палата обязана охранять оба вида доверия одинаково строго.",
+  "s1v": "37",
+  "s1l": "адвокатов в реестре",
+  "s2v": "6",
+  "s2l": "членов Совета",
+  "s3v": "2",
+  "s3l": "дела на этой неделе",
+  "place": "Здание Палаты, г. Небогорск (спавн у Областного суда)",
+  "hours": "Приём: ежедневно 18:00–22:00 по Киеву",
+  "discord": "Discord Палаты: ссылка в разделе «Ссылки»",
+  "group": "Группа Roblox: Адвокатская Палата Небогорской обл."
+ },
+ "news": {
+  "items": [
+   {
+    "id": "n1",
+    "date": "2026-11-28",
+    "tag": "Совет палаты",
+    "title": "Совет утвердил расписание экзаменов на лицензию адвоката",
+    "text": "Сдача проходит по субботам в 19:00 по Киеву в здании Палаты. Запись через заявку в Discord, нужен Roblox-ник и скриншот профиля."
+   },
+   {
+    "id": "n2",
+    "date": "2026-11-25",
+    "tag": "Дисциплинарная практика",
+    "title": "Квалификационная комиссия рассмотрела три жалобы",
+    "text": "По двум жалобам вынесено предупреждение, по одной производство прекращено. Решения опубликованы в разделе «Документы»."
+   },
+   {
+    "id": "n3",
+    "date": "2026-11-21",
+    "tag": "Обучение",
+    "title": "Открыт курс «Основы судебного процесса в РП»",
+    "text": "Разбираем порядок заявления ходатайств, правила обращения к судье и допустимые формулировки в игровом чате."
+   },
+   {
+    "id": "n4",
+    "date": "2026-11-15",
+    "tag": "Объявление",
+    "title": "Палата ищет двух стажёров",
+    "text": "Подойдут игроки от 14 дней в Армии Роблокс РП без активных наказаний. Подробности в разделе «Как вступить»."
+   }
+  ]
+ },
+ "cases": {
+  "items": [
+   {
+    "id": "c1",
+    "date": "2026-12-01",
+    "time": "19:00",
+    "title": "Дело № 14: нарушение режима КПП",
+    "court": "Областной суд, зал 1",
+    "status": "Назначено"
+   },
+   {
+    "id": "c2",
+    "date": "2026-12-03",
+    "time": "20:30",
+    "title": "Дело № 15: жалоба на действия патруля",
+    "court": "Областной суд, зал 2",
+    "status": "Назначено"
+   },
+   {
+    "id": "c3",
+    "date": "2026-11-27",
+    "time": "19:30",
+    "title": "Дело № 13: самовольный выезд из части",
+    "court": "Областной суд, зал 1",
+    "status": "Завершено"
+   }
+  ]
+ },
+ "members": {
+  "items": [
+   {
+    "id": "m1",
+    "name": "Громов Д. С.",
+    "nick": "GromovDS_RP",
+    "role": "Президент Палаты",
+    "note": "Лицензия № 001",
+    "head": true
+   },
+   {
+    "id": "m2",
+    "name": "Ветрова А. А.",
+    "nick": "Vetrova_RP",
+    "role": "Вице-президент",
+    "note": "Лицензия № 004",
+    "head": false
+   },
+   {
+    "id": "m3",
+    "name": "Каменский О. П.",
+    "nick": "Kamensky_RP",
+    "role": "Председатель квалификационной комиссии",
+    "note": "Лицензия № 003",
+    "head": false
+   },
+   {
+    "id": "m4",
+    "name": "Рудина М. И.",
+    "nick": "Rudina_RP",
+    "role": "Секретарь Совета",
+    "note": "Лицензия № 011",
+    "head": false
+   },
+   {
+    "id": "m5",
+    "name": "Зорин Т. Л.",
+    "nick": "Zorin_RP",
+    "role": "Член Совета, уголовная секция",
+    "note": "Лицензия № 008",
+    "head": false
+   },
+   {
+    "id": "m6",
+    "name": "Белохвостова И. Н.",
+    "nick": "Belohvostova_RP",
+    "role": "Член Совета, дисциплинарная секция",
+    "note": "Лицензия № 012",
+    "head": false
+   }
+  ]
+ },
+ "lawyers": {
+  "items": [
+   {
+    "id": "l1",
+    "name": "Громов Д. С.",
+    "nick": "GromovDS_RP",
+    "license": "001",
+    "status": "Действует",
+    "since": "2026-08-02"
+   },
+   {
+    "id": "l2",
+    "name": "Каменский О. П.",
+    "nick": "Kamensky_RP",
+    "license": "003",
+    "status": "Действует",
+    "since": "2026-08-02"
+   },
+   {
+    "id": "l3",
+    "name": "Ветрова А. А.",
+    "nick": "Vetrova_RP",
+    "license": "004",
+    "status": "Действует",
+    "since": "2026-08-09"
+   },
+   {
+    "id": "l4",
+    "name": "Зорин Т. Л.",
+    "nick": "Zorin_RP",
+    "license": "008",
+    "status": "Действует",
+    "since": "2026-08-23"
+   },
+   {
+    "id": "l5",
+    "name": "Рудина М. И.",
+    "nick": "Rudina_RP",
+    "license": "011",
+    "status": "Приостановлен",
+    "since": "2026-09-06"
+   },
+   {
+    "id": "l6",
+    "name": "Белохвостова И. Н.",
+    "nick": "Belohvostova_RP",
+    "license": "012",
+    "status": "Действует",
+    "since": "2026-09-13"
+   }
+  ]
+ },
+ "docs": {
+  "items": [
+   {
+    "id": "d1",
+    "title": "Устав Адвокатской Палаты",
+    "desc": "Структура, полномочия Совета и порядок выборов Президента",
+    "url": ""
+   },
+   {
+    "id": "d2",
+    "title": "Кодекс адвокатской этики",
+    "desc": "Правила поведения адвоката в суде и в игровом чате",
+    "url": ""
+   },
+   {
+    "id": "d3",
+    "title": "Положение о лицензировании",
+    "desc": "Требования к кандидату и порядок экзамена",
+    "url": ""
+   },
+   {
+    "id": "d4",
+    "title": "Решения квалификационной комиссии",
+    "desc": "Архив решений с номерами дел",
+    "url": ""
+   }
+  ]
+ },
+ "info": {
+  "items": [
+   {
+    "id": "i1",
+    "q": "Как вступить в Палату",
+    "a": "Подайте заявку в Discord: Roblox-ник, игровой стаж в Армии Роблокс РП, ранг. Затем сдайте экзамен по Положению о лицензировании."
+   },
+   {
+    "id": "i2",
+    "q": "Как заказать адвоката",
+    "a": "Напишите дежурному адвокату в Discord или подойдите к зданию Палаты в часы приёма. Услуга для игроков бесплатная."
+   },
+   {
+    "id": "i3",
+    "q": "Жалоба на адвоката",
+    "a": "Подаётся в письменном виде на имя Президента Палаты со скриншотами. Рассматривает квалификационная комиссия в течение 7 дней."
+   },
+   {
+    "id": "i4",
+    "q": "Правило единого RP",
+    "a": "Все действия в Палате происходят в рамках ролевой игры. Оскорбления игроков вне роли наказываются так же, как в остальной Армии Роблокс РП."
+   }
+  ]
+ },
+ "links": {
+  "items": [
+   {
+    "id": "k1",
+    "title": "Группа Roblox: Армия Роблокс РП",
+    "desc": "Основная группа проекта",
+    "url": ""
+   },
+   {
+    "id": "k2",
+    "title": "Discord Палаты",
+    "desc": "Заявки, дежурный адвокат, объявления",
+    "url": ""
+   },
+   {
+    "id": "k3",
+    "title": "Областной суд Небогорской области",
+    "desc": "Расписание заседаний",
+    "url": ""
+   },
+   {
+    "id": "k4",
+    "title": "Правила Армии Роблокс РП",
+    "desc": "Общие правила сервера",
+    "url": ""
+   }
+  ]
+ }
+}
+</script>
+<script>
+const LISTS = {
+  news:{fields:[
+    {k:'date',l:'Дата',t:'date',req:1},
+    {k:'tag',l:'Рубрика',t:'select',o:['Совет палаты','Дисциплинарная практика','Обучение','Объявление','Происшествие']},
+    {k:'title',l:'Заголовок',t:'text',req:1},
+    {k:'text',l:'Текст',t:'textarea',req:1}], add:'Опубликовать новость'},
+  info:{fields:[{k:'q',l:'Заголовок',t:'text',req:1},{k:'a',l:'Текст',t:'textarea',req:1}], add:'Добавить пункт'},
+  cases:{fields:[
+    {k:'date',l:'Дата',t:'date',req:1},{k:'time',l:'Время',t:'time'},
+    {k:'title',l:'Дело',t:'text',req:1},{k:'court',l:'Где',t:'text'},
+    {k:'status',l:'Статус',t:'select',o:['Назначено','Идёт','Завершено','Отложено']}], add:'Добавить дело'},
+  members:{fields:[
+    {k:'name',l:'ФИО в РП',t:'text',req:1},{k:'nick',l:'Roblox-ник',t:'text'},
+    {k:'role',l:'Должность',t:'text',req:1},{k:'note',l:'Пометка',t:'text'},
+    {k:'head',l:'Выделить карточку',t:'checkbox'}], add:'Добавить в состав'},
+  lawyers:{fields:[
+    {k:'license',l:'Номер лицензии',t:'text',req:1},{k:'name',l:'ФИО в РП',t:'text',req:1},
+    {k:'nick',l:'Roblox-ник',t:'text'},{k:'status',l:'Статус',t:'select',o:['Действует','Приостановлен','Лишён']},
+    {k:'since',l:'С даты',t:'date'}], add:'Внести в реестр'},
+  docs:{fields:[{k:'title',l:'Название',t:'text',req:1},{k:'desc',l:'Описание',t:'text'},{k:'url',l:'Ссылка (https://…)',t:'text'}], add:'Добавить документ'},
+  links:{fields:[{k:'title',l:'Название',t:'text',req:1},{k:'desc',l:'Описание',t:'text'},{k:'url',l:'Ссылка (https://…)',t:'text'}], add:'Добавить ссылку'}
+};
+const CONFIG_FIELDS = [
+  {k:'quote',l:'Цитата Президента',t:'textarea'},
+  {k:'s1v',l:'Цифра 1',t:'text'},{k:'s1l',l:'Подпись 1',t:'text'},
+  {k:'s2v',l:'Цифра 2',t:'text'},{k:'s2l',l:'Подпись 2',t:'text'},
+  {k:'s3v',l:'Цифра 3',t:'text'},{k:'s3l',l:'Подпись 3',t:'text'},
+  {k:'place',l:'Где найти',t:'text'},{k:'hours',l:'Часы приёма',t:'text'},
+  {k:'discord',l:'Discord',t:'text'},{k:'group',l:'Группа Roblox',t:'text'}
+];
+const S = {config:{}};          // загруженные данные: S.news = [...]
+const loaded = {};              // какие документы уже пришли
+let db = null, canEdit = false, usedSeed = false, editing = {};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = u => /^https:\/\//i.test(String(u||'').trim()) ? String(u).trim() : '';
+const fmtDate = d => { if(!d) return ''; const x = new Date(d+'T00:00:00'); return isNaN(x) ? d : x.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}); };
+const shortDate = d => { if(!d) return ''; const x = new Date(d+'T00:00:00'); return isNaN(x) ? d : x.toLocaleDateString('ru-RU',{day:'numeric',month:'short'}); };
+const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const items = k => S[k] || [];
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.hidden=false; clearTimeout(toast.h); toast.h=setTimeout(()=>{t.hidden=true},3500); }
+const ctl = (k,id) => `<span class="ctl"><button class="mini" type="button" data-act="edit" data-list="${k}" data-id="${esc(id)}">Изменить</button><button class="mini del" type="button" data-act="del" data-list="${k}" data-id="${esc(id)}">Удалить</button></span>`;
+const emptyText = k => loaded[k] ? 'Пока ничего нет.' : 'Загрузка…';
+const statusClass = s => ({'Действует':'ok','Идёт':'ok','Назначено':'','Завершено':'','Отложено':'warn','Приостановлен':'warn','Лишён':'bad'})[s] ?? '';
+
+const R = {
+  news(){
+    const a = [...items('news')].sort((x,y)=>String(y.date).localeCompare(String(x.date)));
+    $('newsList').innerHTML = a.length ? a.map(n=>`<article class="item"><time datetime="${esc(n.date)}">${fmtDate(n.date)}</time><span class="tag">${esc(n.tag)}</span><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p>${ctl('news',n.id)}</article>`).join('') : `<div class="empty">${emptyText('news')}</div>`;
+  },
+  info(){
+    const a = items('info');
+    $('infoList').innerHTML = a.length ? a.map(i=>`<div><dt>${esc(i.q)}</dt><dd>${esc(i.a)}</dd>${ctl('info',i.id)}</div>`).join('') : `<div class="empty">${emptyText('info')}</div>`;
+  },
+  cases(){
+    const a = [...items('cases')].sort((x,y)=>(x.date+(x.time||'')).localeCompare(y.date+(y.time||'')));
+    $('casesList').innerHTML = a.length ? a.map(c=>`<div class="case"><div class="when">${shortDate(c.date)}<small>${esc(c.time||'')}</small></div><div><b>${esc(c.title)}</b><span class="where">${esc(c.court||'')}</span></div><span class="pill ${statusClass(c.status)}">${esc(c.status||'')}</span>${ctl('cases',c.id)}</div>`).join('') : `<div class="empty">${emptyText('cases')}</div>`;
+  },
+  members(){
+    const a = items('members');
+    $('roster').innerHTML = a.length ? a.map(m=>`<div class="person${m.head?' head':''}"><b>${esc(m.name)}</b><span>${esc(m.role)}</span>${m.nick?`<small class="nick">@${esc(m.nick)}</small>`:''}<small>${esc(m.note||'')}</small>${ctl('members',m.id)}</div>`).join('') : `<div class="empty">${emptyText('members')}</div>`;
+  },
+  lawyers(){
+    const q = $('lawFilter').value.trim().toLowerCase();
+    const a = [...items('lawyers')].sort((x,y)=>String(x.license).localeCompare(String(y.license),undefined,{numeric:true}))
+      .filter(l=>!q || [l.name,l.nick,l.license].some(v=>String(v||'').toLowerCase().includes(q)));
+    $('lawyersBody').innerHTML = a.length ? a.map(l=>`<tr><td class="num">${esc(l.license)}</td><td>${esc(l.name)}</td><td class="nick">${esc(l.nick||'')}</td><td><span class="pill ${statusClass(l.status)}">${esc(l.status||'')}</span></td><td>${l.since?fmtDate(l.since):''}</td><td style="position:relative;min-width:150px">${ctl('lawyers',l.id).replace('class="ctl"','class="ctl" style="position:static"')}</td></tr>`).join('') : `<tr><td colspan="6" class="empty">${q?'Никого не нашли.':emptyText('lawyers')}</td></tr>`;
+  },
+  docs(){ linkList('docs','docsList'); },
+  links(){ linkList('links','linkList'); },
+  config(){
+    const c = S.config;
+    $('presQuote').textContent = c.quote || '';
+    $('stats').innerHTML = [1,2,3].filter(n=>c['s'+n+'v']).map(n=>`<div><b>${esc(c['s'+n+'v'])}</b><span>${esc(c['s'+n+'l']||'')}</span></div>`).join('');
+    $('fPlace').textContent = c.place || ''; $('fHours').textContent = c.hours || '';
+    $('fDiscord').textContent = c.discord || ''; $('fGroup').textContent = c.group || '';
+  }
+};
+function linkList(k,target){
+  const a = items(k);
+  $(target).innerHTML = a.length ? a.map(l=>{ const u = safeUrl(l.url);
+    return `<li>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l.title)}</a>`:`<span class="ttl">${esc(l.title)}</span>`}<p>${esc(l.desc||'')}</p>${ctl(k,l.id)}</li>`; }).join('') : `<li class="empty">${emptyText(k)}</li>`;
+}
+const renderAll = () => Object.keys(R).forEach(k=>R[k]());
+
+/* ---------- формы редактора ---------- */
+function fieldHtml(f, prefix){
+  const id = `${prefix}-${f.k}`, req = f.req ? ' required' : '';
+  if(f.t==='textarea') return `<label for="${id}">${f.l}<textarea id="${id}" name="${f.k}" rows="3"${req}></textarea></label>`;
+  if(f.t==='select') return `<label for="${id}">${f.l}<select id="${id}" name="${f.k}">${f.o.map(o=>`<option>${esc(o)}</option>`).join('')}</select></label>`;
+  if(f.t==='checkbox') return `<label class="chk" for="${id}"><input id="${id}" name="${f.k}" type="checkbox"> ${f.l}</label>`;
+  return `<label for="${id}">${f.l}<input id="${id}" name="${f.k}" type="${f.t}"${req}></label>`;
+}
+function buildForms(){
+  document.querySelectorAll('[data-form]').forEach(box=>{
+    const k = box.dataset.form;
+    const fields = k==='config' ? CONFIG_FIELDS : LISTS[k].fields;
+    const label = k==='config' ? 'Сохранить' : LISTS[k].add;
+    box.innerHTML = `<form class="add" data-list="${k}"><div class="row">${fields.map(f=>fieldHtml(f,'f-'+k)).join('')}</div><div class="fa"><button class="go" type="submit">${label}</button><button class="cancel" type="button" data-act="cancel" data-list="${k}" hidden>Отмена</button></div></form>`;
+  });
+}
+function formOf(k){ return document.querySelector(`form[data-list="${k}"]`); }
+function fillForm(k, obj){
+  const f = formOf(k); if(!f) return;
+  (k==='config'?CONFIG_FIELDS:LISTS[k].fields).forEach(d=>{
+    const el = f.elements[d.k]; if(!el) return;
+    if(d.t==='checkbox') el.checked = !!obj[d.k]; else el.value = obj[d.k] ?? (d.t==='select' ? d.o[0] : '');
+  });
+}
+function readForm(k){
+  const f = formOf(k), o = {};
+  (k==='config'?CONFIG_FIELDS:LISTS[k].fields).forEach(d=>{
+    const el = f.elements[d.k];
+    o[d.k] = d.t==='checkbox' ? el.checked : el.value.trim();
+  });
+  return o;
+}
+function resetForm(k){
+  const f = formOf(k); if(!f) return;
+  f.reset(); delete editing[k];
+  f.querySelector('.go').textContent = k==='config' ? 'Сохранить' : LISTS[k].add;
+  f.querySelector('.cancel').hidden = true;
+  if(k==='news') f.elements.date.value = new Date().toISOString().slice(0,10);
+}
+
+/* ---------- запись в общую базу ---------- */
+let chain = Promise.resolve();
+function persist(k){
+  chain = chain.then(async()=>{
+    try{
+      if(k==='config') await db.doc('site/config').set({...S.config});
+      else await db.doc('site/'+k).set({items:S[k]});
+    }catch(e){ toast('Не удалось сохранить'+(e&&e.code?' ('+e.code+')':'')+'. Правка видна только тебе до перезагрузки.'); }
+  });
+  return chain;
+}
+document.addEventListener('submit', e=>{
+  const f = e.target.closest('form[data-list]'); if(!f) return;
+  e.preventDefault();
+  const k = f.dataset.list, o = readForm(k);
+  if(k==='config'){ S.config = {...S.config, ...o}; loaded.config = true; R.config(); persist('config'); toast('Сохранено'); return; }
+  if(('url' in o) && o.url){ const u = safeUrl(o.url); if(!u){ toast('Ссылка должна начинаться с https://'); return; } o.url = u; }
+  const list = [...items(k)];
+  if(editing[k]){ const i = list.findIndex(x=>x.id===editing[k]); if(i>=0) list[i] = {...list[i], ...o}; }
+  else list.push({id:uid(), ...o});
+  S[k] = list; loaded[k] = true; R[k](); resetForm(k); persist(k); toast('Сохранено');
+});
+document.addEventListener('click', e=>{
+  const b = e.target.closest('[data-act]'); if(!b) return;
+  const k = b.dataset.list, id = b.dataset.id, act = b.dataset.act;
+  if(act==='del'){ S[k] = items(k).filter(x=>x.id!==id); R[k](); persist(k); toast('Удалено'); }
+  if(act==='edit'){ const o = items(k).find(x=>x.id===id); if(!o) return; fillForm(k,o); editing[k]=id;
+    const f = formOf(k); f.querySelector('.go').textContent='Сохранить изменения'; f.querySelector('.cancel').hidden=false; f.scrollIntoView({block:'center',behavior:'smooth'}); }
+  if(act==='cancel') resetForm(k);
+});
+$('lawFilter').addEventListener('input', ()=>R.lawyers());
+$('themeBtn').addEventListener('click', ()=>{
+  const r = document.documentElement, cur = r.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  r.dataset.theme = cur==='dark' ? 'light' : 'dark';
+});
+$('editBtn').addEventListener('click', e=>{
+  const on = document.body.classList.toggle('editing');
+  e.currentTarget.classList.toggle('on', on); e.currentTarget.setAttribute('aria-pressed', on);
+  e.currentTarget.textContent = on ? 'Готово' : 'Редактор';
+});
+
+/* ---------- загрузка данных ---------- */
+async function useSeed(){
+  if(usedSeed) return; usedSeed = true;
+  try{
+    const seed = JSON.parse(document.getElementById('data').textContent);
+    Object.keys(seed).forEach(k=>{
+      if(loaded[k]) return;
+      if(k==='config') S.config = seed.config; else S[k] = seed[k].items;
+      loaded[k] = true;
+    });
+    renderAll();
+  }catch(err){ renderAll(); }
+}
+function subscribe(){
+  const keys = ['config', ...Object.keys(LISTS)];
+  const timer = setTimeout(useSeed, 4000);
+  keys.forEach(k=>{
+    db.doc('site/'+k).onSnapshot(snap=>{
+      clearTimeout(timer);
+      if(snap.exists){ const d = snap.data(); if(k==='config') S.config = d; else S[k] = d.items || []; }
+      else if(k!=='config') S[k] = S[k] || [];
+      loaded[k] = true; R[k]();
+      $('src').textContent = ' Данные: общая база.';
+    }, err=>{ if(err && err.code!=='unavailable') useSeed(); });
+  });
+}
+(async()=>{
+  buildForms(); resetForm('news'); renderAll();
+  useSeed();
+  try{ db = await claude.use('db'); }catch(e){ db = null; }
+  try{ const u = await claude.use('user'); canEdit = db ? !!(await u?.canEdit()) : false; }catch(e){ canEdit = false; }
+  $('editBtn').hidden = !canEdit;
+  if(db) subscribe(); else { $('src').textContent = ''; useSeed(); }
+})();
+</script>
+
+</body></html>
